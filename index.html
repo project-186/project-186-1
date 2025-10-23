@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Project-186</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project-186: Do you ever wonder what it takes to change the world?">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+  <meta property="og:title" content="Project-186">
+  <meta property="og:description" content="A human‑focused project for an ambitious future.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="preload" as="image" href="background.jpg">
+
+  <style>
+    :root{
+      --base-font:'Merriweather', sans-serif;
+      --heading-font:'Oswald', sans-serif;
+      --brand:#ffffff;
+      --primary:#13021d;
+      --accent:#13021d; 
+      --herocolor:#000;
+      --box-bg:rgba(255,255,255,.15);
+      --btn-radius:8px;
+    }
+    html,body{margin:0;padding:0;height:100%;font-family:var(--base-font);color:#fff;}
+    a {
+    color: currentColor; text-decoration: underline; text-underline-offset: .15em;}
+    html{font-size:18px;}
+    body{background:url('background-home.jpg') center/cover no-repeat fixed,#212121;display:flex;flex-direction:column;min-height:100vh;text-align:center;}
+    main{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:2rem 1rem;max-width:900px;margin:0 auto;}
+    h1{font-family:var(--heading-font);font-size:3.5rem;margin:0 0 1.5rem;text-transform:uppercase;letter-spacing:0.2rem;}
+    .subhead{font-family:var(--heading-font);font-size:1.5rem;margin:2.5rem 0 1.5rem;text-transform:uppercase;letter-spacing:0.15rem;color:var(--brand);opacity:.9;}
+    .glass{background:var(--box-bg);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(40px) saturate(160%);border-radius:.75rem;box-shadow:0 0 1rem rgba(0,0,0,.25);} 
+    .hero-buttons{display:flex;flex-direction:column;gap:1rem;margin-bottom:2rem;width:100%;max-width:420px;align-items:center;}
+    .hero-buttons a{display:block;width:100%;background:var(--herocolor);color:var(--brand);text-decoration:none;padding:1.25rem 1rem;border-radius:var(--btn-radius);font-family:var(--heading-font);text-transform:uppercase;letter-spacing:0.15rem;font-size:1rem;box-shadow:0 8px 20px rgba(0,0,0,0.16);transition:transform .25s;}
+    .hero-buttons a:hover{transform:translateY(-3px);} 
+    .like-counter{font-family:var(--heading-font);font-size:1.2rem;margin-bottom:3rem;padding:0.75rem 1.25rem;display:flex;align-items:center;gap:.5rem;cursor:pointer;}
+    .info-btn{background:none;border:1px solid var(--brand);color:var(--brand);border-radius:50%;width:1.5rem;height:1.5rem;line-height:1.3rem;font-family:var(--heading-font);font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;}
+    section.faq-container{width:100%;max-width:700px;padding:2rem 2rem;margin-bottom:3rem;}
+    .faq-item{border-bottom:1px solid rgba(255,255,255,.25);padding:1rem 0;}
+    .faq-question{all:unset;display:flex;justify-content:space-between;align-items:center;width:100%;cursor:pointer;font-family:var(--heading-font);font-size:1.25rem;color:var(--brand);} 
+    .arrow{border:solid var(--brand);border-width:0 2px 2px 0;display:inline-block;padding:4px;transform:rotate(45deg);transition:transform .25s;}
+    [aria-expanded="true"] .arrow{transform:rotate(-135deg);} 
+    .faq-answer{margin-top:.5rem;line-height:1.6; text-align: left;}
+    .faq-answer[hidden]{display:none;}
+    .buttons-secondary{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;margin-top:3rem;}
+    .buttons-secondary a{background:var(--primary);color:var(--brand);text-decoration:none;padding:0.9rem 1.8rem;border-radius:var(--btn-radius);font-family:var(--heading-font);text-transform:uppercase;letter-spacing:0.15rem;font-size:0.875rem;box-shadow:0 8px 20px rgba(0,0,0,0.16);transition:transform .25s;}
+    .buttons-secondary a:hover{transform:translateY(-3px);} 
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);visibility:hidden;opacity:0;transition:opacity .3s;z-index:1000;}
+    .modal.open{visibility:visible;opacity:1;}
+    .dialog{background:#fff;color:#000;padding:2rem;border-radius:1rem;max-width:400px;width:90%;position:relative;text-align:left;font-family:var(--base-font);} 
+    .dialog h3{font-family:var(--heading-font);margin-top:0;margin-bottom:1rem;color:var(--primary);} 
+    .dialog label{display:block;margin-bottom:.5rem;} 
+    .dialog input{width:100%;padding:.75rem;border:1px solid #ccc;border-radius:.5rem;margin-bottom:1rem;font-size:1rem;}
+    .dialog button[type="submit"]{all:unset;display:inline-block;background:var(--primary);color:#fff;padding:.75rem 1.5rem;border-radius:30px;font-family:var(--heading-font);text-transform:uppercase;letter-spacing:.1rem;cursor:pointer;}
+    .dialog .close-modal{position:absolute;top:.75rem;right:.75rem;background:none;border:none;font-size:1.5rem;color:var(--primary);cursor:pointer;line-height:1;}
+    .dialog .modal-info{position:absolute;top:.75rem;left:.75rem;border-color:var(--primary);color:var(--primary);} 
+    .modal-extra{margin-top:1rem;background:#f5f5f5;border:1px solid #e2e2e2;border-radius:.5rem;padding:1rem;color:#333;line-height:1.5;}
+
+    h2.subheading{font-family:var(--heading-font);font-size:1.6rem;margin:0 0 2rem;color:var(--accent);} 
+
+    footer{padding:2rem 0;}
+    footer .logo{width:120px;height:auto;opacity:0.9;transition:opacity .2s;}
+    footer .logo:hover{opacity:1;}
+
+    .icon-btn{background:none;border:none;color:var(--primary);padding:0;margin-left:.25rem;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;cursor:pointer;}
+    .icon-btn svg{width:1rem;height:1rem;display:block;}
+
+    :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px;}
+    .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important;}
+      .hero-buttons a:hover{transform:none;}
+      .modal{transition:none;}
+    }
+  </style>
+</head>
+<body>
+  <main id="appMain">
+    <h1>Project-186</h1>
+    <h2 class="subheading"><i>"Do you ever wonder what it takes to change the world?"</i></h2>
+
+    <div class="hero-buttons">
+      <a href="theproject.html">The Project</a>
+      <a id="joinBtn" href="#" role="button" aria-haspopup="dialog">Join Project-186</a>
+      <a id="contactBtn" href="#" role="button" aria-haspopup="dialog">Contact Project-186</a>
+    </div>
+
+    <div class="like-counter glass" id="likeCounter" role="button" tabindex="0" aria-describedby="counterHelp">
+      <span id="likeValue">0</span>
+      Moments Considered
+      <button id="infoBtn" class="info-btn" aria-label="Information">i</button>
+    </div>
+    <p id="counterHelp" class="visually-hidden">Click to increase the shared count of Moments Considered.</p>
+
+    <p class="subhead">FAQ</p>
+    <section class="faq-container glass" aria-label="Frequently Asked Questions">
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false"><span>What is Project-186?</span><span class="arrow" aria-hidden="true"></span></button>
+        <div class="faq-answer" hidden>Project-186 is a human-focused project that aims for an ambitious future. We are not a corporation or a centralized organization. Project-186 is an idea: a symbol of revolution.</div>
+      </div>
+       <div class="faq-item">
+        <button class="faq-question" aria-expanded="false"><span>What is the core philosophy of Project-186?</span><span class="arrow" aria-hidden="true"></span></button>
+        <div class="faq-answer" hidden>Project-186 believes that individuals must hold themselves accountable for their actions and embrace the future in order for humanity to progress. The Project defines itself as a simple yet necessary part of humanity's evolution. An expanded mission statement can be found <a href = "/pillars.html">here</a>.</div>
+      </div>
+        <div class="faq-item">
+        <button class="faq-question" aria-expanded="false"><span>Can I join Project-186?</span><span class="arrow" aria-hidden="true"></span></button>
+        <div class="faq-answer" hidden>Anyone can join Project-186. It is completely free: we only ask that you find your own meaning within the vision of Project-186.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false"><span>What does Project-186 do?</span><span class="arrow" aria-hidden="true"></span></button>
+        <div class="faq-answer" hidden>Project-186 is always growing, and we do not have well-defined central operations. Project-186 aims to spread its message and increase support through a shared vision instead of specific methods. An expanded list of statements and explanations can be found on our <a href = "/resources.html">resource page</a>.</div>
+      </div>
+     
+      <div class="faq-item">
+        <button class="faq-question" aria-expanded="false"><span>Why should I care about Project-186?</span><span class="arrow" aria-hidden="true"></span></button>
+        <div class="faq-answer" hidden>Problems such as social isolation, a lack of fulfillment, or dependencies on technology are common in modern settings, almost paradoxically: shouldn't progress exist in order to relieve suffering, rather than create it? Even if you do not personally struggle, you likely have family or friends who do. Many worry about the future or feel overwhelmed. Through Project-186, societal progress will be reoriented in order to improve the lives of all. Joining Project-186 today allows early insight into what the future of humanity will look like.
+</div>
+      </div>
+    </section>
+
+    <div class="buttons-secondary">
+      <a href="pillars.html">Core Pillars</a>
+      <a href="resources.html">Project Resources</a>
+      <a href="spreadtheword.html">Spread the Word</a>
+      <a href="support.html">Support Us</a>
+    </div>
+  </main>
+
+  <footer>
+    <a href="https://github.com/platon-krose/TKS" target="_blank" rel="noopener">
+      <img src="logo.png" alt="Project-186 Logo" class="logo" loading="lazy">
+    </a>
+  </footer>
+
+  <!-- Join Modal -->
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle" aria-describedby="joinInfo">
+    <div class="dialog">
+      <button class="modal-info info-btn" type="button" aria-controls="joinInfo" aria-expanded="false">i</button>
+      <button class="close-modal" aria-label="Close join form" type="button">×</button>
+      <h3 id="joinTitle">Join Project-186</h3>
+      <form id="joinForm" action="https://formspree.io/f/mnnpoewe" method="POST">
+        <label>Email <input type="email" name="email" required placeholder="you@example.com"></label>
+        <button type="submit">Join</button>
+      </form>
+      <div class="modal-extra" id="joinInfo" hidden>Enter your email to express interest and we'll contact you. Submitting your email isn't necessary to be part of Project-186, but it's an easy action to take if you are curious about changing the world through the Project.
+</div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-describedby="contactInfo">
+    <div class="dialog">
+      <button class="modal-info info-btn" type="button" aria-controls="contactInfo" aria-expanded="false">i</button>
+      <button class="close-modal" aria-label="Close contact" type="button">×</button>
+      <h3 id="contactTitle">Contact Project-186</h3>
+      <div>Email: <b id="emailValue">project-186@proton.me</b>
+        <button id="copyEmailBtn" class="icon-btn" aria-label="Copy email" title="Copy email" data-email="project-186@proton.me">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="7" width="12" height="14" rx="2"></rect>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+        <span id="copyAnnounce" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+      <div class="modal-extra" id="contactInfo" hidden>Email us thoughts, questions, or opinions. Note: Project-186 is definitionally decentralized, so this inbox will reach a participant, not an official office.</div>
+    </div>
+  </div>
+
+  <!-- Counter Info Modal -->
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="dialog">
+      <button class="close-modal" aria-label="Close info" type="button">×</button>
+      <h3 id="infoTitle">What's this?</h3>
+      <p>Every click increases the number of Moments Considered. All visitors share the same count.</p>
+    </div>
+  </div>
+
+  <script>
+    // ---------- FAQ: expand/collapse with proper relationships ----------
+    document.querySelectorAll('.faq-item').forEach((item, idx)=>{
+      const btn=item.querySelector('.faq-question');
+      const ans=item.querySelector('.faq-answer');
+      const id=`faq-answer-${idx+1}`;
+      ans.id=id; btn.setAttribute('aria-controls', id);
+      btn.addEventListener('click',()=>{
+        const open=btn.getAttribute('aria-expanded')==='true';
+        btn.setAttribute('aria-expanded', String(!open));
+        ans.hidden=open;
+      });
+    });
+
+    // ---------- Modal helpers: focus trap + inert background ----------
+    const appMain=document.getElementById('appMain');
+    const siteFooter=document.querySelector('footer');
+
+    let lastTrigger=null; 
+    let activeTrap=null; 
+
+    function getFocusable(container){
+      return Array.from(container.querySelectorAll(
+        'a[href], button, textarea, input, select, [tabindex]:not([tabindex="-1"])'
+      )).filter(el=>!el.hasAttribute('disabled') && !el.getAttribute('aria-hidden'));
+    }
+
+    function trapFocus(modal){
+      const focusables=getFocusable(modal);
+      if(focusables.length){focusables[0].focus();}
+      function onKey(e){
+        if(e.key!=='Tab') return;
+        const els=getFocusable(modal);
+        const first=els[0], last=els[els.length-1];
+        if(e.shiftKey && document.activeElement===first){e.preventDefault();last.focus();}
+        else if(!e.shiftKey && document.activeElement===last){e.preventDefault();first.focus();}
+      }
+      modal.addEventListener('keydown', onKey);
+      return ()=>modal.removeEventListener('keydown', onKey);
+    }
+
+    function setAppInert(state){
+      [appMain, siteFooter].forEach(el=>{
+        if(!el) return;
+        if(state){
+          el.setAttribute('aria-hidden','true');
+          try{ el.inert = true; }catch{ /* noop for older browsers */ }
+        }else{
+          el.removeAttribute('aria-hidden');
+          try{ el.inert = false; }catch{}
+        }
+      });
+      document.body.style.overflow = state ? 'hidden' : '';
+    }
+
+    function openModal(modal, trigger){
+      lastTrigger = trigger || null;
+      modal.classList.add('open');
+      activeTrap = trapFocus(modal);
+      setAppInert(true);
+    }
+    function closeModal(modal){
+      modal.classList.remove('open');
+      if(activeTrap){activeTrap(); activeTrap=null;}
+      setAppInert(false);
+      if(lastTrigger){ lastTrigger.focus(); lastTrigger=null; }
+    }
+
+    // ---------- Wire up triggers ----------
+    const joinBtn=document.getElementById('joinBtn');
+    const contactBtn=document.getElementById('contactBtn');
+    const infoBtn=document.getElementById('infoBtn');
+
+    const joinModal=document.getElementById('joinModal');
+    const contactModal=document.getElementById('contactModal');
+    const infoModal=document.getElementById('infoModal');
+
+    function spaceToClick(el){
+      el.addEventListener('keydown', (e)=>{
+        if(e.key===' ' || e.key==='Spacebar'){ e.preventDefault(); el.click(); }
+      });
+    }
+
+    joinBtn.addEventListener('click',e=>{e.preventDefault();openModal(joinModal, joinBtn);const inp=joinModal.querySelector('input');if(inp)inp.focus();});
+    contactBtn.addEventListener('click',e=>{e.preventDefault();openModal(contactModal, contactBtn);});
+    infoBtn.addEventListener('click',()=>openModal(infoModal, infoBtn));
+
+    [joinBtn, contactBtn, document.getElementById('likeCounter')].forEach(spaceToClick);
+
+    document.querySelectorAll('.modal .close-modal').forEach(b=>b.addEventListener('click',e=>closeModal(e.target.closest('.modal'))));
+
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){
+        [joinModal,contactModal,infoModal].forEach(m=>{ if(m.classList.contains('open')) closeModal(m); });
+      }
+    });
+
+    document.querySelectorAll('.modal').forEach(m=>{
+      m.addEventListener('click',e=>{if(e.target===m)closeModal(m);});
+    });
+
+    document.getElementById('joinForm').addEventListener('submit',()=>{
+      setTimeout(()=>closeModal(joinModal),300);
+    });
+
+    document.querySelectorAll('.modal .modal-info').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id=btn.getAttribute('aria-controls');
+        const panel=document.getElementById(id);
+        const hidden=panel.hasAttribute('hidden');
+        if(hidden){panel.removeAttribute('hidden');btn.setAttribute('aria-expanded','true');}
+        else{panel.setAttribute('hidden','');btn.setAttribute('aria-expanded','false');}
+      });
+    });
+
+    // ---------- Copy email with ARIA feedback ----------
+    const copyBtn=document.getElementById('copyEmailBtn');
+    const copyAnnounce=document.getElementById('copyAnnounce');
+    if(copyBtn){
+      copyBtn.addEventListener('click',async()=>{
+        const email=copyBtn.dataset.email||'project-186@proton.me';
+        const orig=copyBtn.innerHTML;
+        try{
+          await navigator.clipboard.writeText(email);
+        }catch{
+          const input=document.createElement('input');
+          input.value=email; document.body.appendChild(input); input.select(); document.execCommand('copy'); document.body.removeChild(input);
+        }
+        copyBtn.innerHTML='✓';
+        copyBtn.setAttribute('aria-label','Copied!');
+        copyBtn.title='Copied!';
+        copyAnnounce.textContent='Email copied to clipboard.';
+        setTimeout(()=>{
+          copyBtn.innerHTML=orig;
+          copyBtn.setAttribute('aria-label','Copy email');
+          copyBtn.title='Copy email';
+          copyAnnounce.textContent='';
+        },1200);
+      });
+    }
+
+    // ---------- Moments Considered counter ----------
+    const BASE='https://countapi.mileshilliard.com/api/v1';
+    const KEY='project186-momentsconsidered';
+    const LS_KEY='project186-momentsconsidered-local';
+    const likeValue=document.getElementById('likeValue');
+    const likeCounter=document.getElementById('likeCounter');
+
+    function readLocal(){ return parseInt(localStorage.getItem(LS_KEY)||'0',10); }
+    function writeLocal(v){ localStorage.setItem(LS_KEY, String(v)); }
+
+    likeValue.textContent = String(readLocal());
+
+    async function getCount(){
+      try{
+        const r=await fetch(`${BASE}/get/${KEY}`, {cache:'no-store'});
+        if(r.ok){
+          const j=await r.json();
+          likeValue.textContent=j.value; writeLocal(j.value);
+        }
+      }catch{/* ignore; local shown */}
+    }
+
+    let lastHit=0; const THROTTLE_MS=800;
+    async function hitCount(){
+      const now=Date.now();
+      if(now-lastHit<THROTTLE_MS) return; // throttle rapid clicks
+      lastHit=now;
+      try{
+        const r=await fetch(`${BASE}/hit/${KEY}`, {method:'GET'});
+        if(r.ok){
+          const j=await r.json();
+          likeValue.textContent=j.value; writeLocal(j.value);
+          return;
+        }
+      }catch{/* network issue: fall back to local */}
+      const local=readLocal()+1; writeLocal(local); likeValue.textContent=String(local);
+    }
+
+    likeCounter.addEventListener('click', hitCount);
+    likeCounter.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); hitCount(); }});
+
+    getCount();
+  </script>
+</body>
+</html>

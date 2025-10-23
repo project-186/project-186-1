@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project-186 · Mission Statement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --base-font:"Merriweather", serif;
+      --heading-font:"Oswald", sans-serif;
+      --accent:#000000;
+      --box-bg:rgba(255,255,255,.15);
+    }
+
+    html,body{margin:0;padding:0;height:100%;font-family:var(--base-font);color:#000;}
+    a {
+    color: currentColor;               
+    text-decoration: underline;
+    text-underline-offset: .15em;
+    }
+    body{
+      background:url("background-mission.jpg") center/cover no-repeat fixed,#212121;
+      display:flex;flex-direction:column;align-items:center;min-height:100vh;
+      padding:3rem 1rem;
+      text-align:center;
+    }
+
+    h1{
+      font-family:var(--heading-font);
+      font-size:2.8rem;
+      margin:0;
+      letter-spacing:0.15rem;
+      color:var(--accent);
+    }
+    h1 a{color:inherit;text-decoration:none;}
+
+    h2.subheading{
+      font-family:var(--heading-font);
+      font-size:1.6rem;
+      margin:0 0 2rem;
+      color:var(--accent);
+    }
+
+    footer{padding:2rem 0;}
+    footer .logo{width:120px;height:auto;opacity:0.9;transition:opacity .2s;}
+    footer .logo:hover{opacity:1;}
+
+    .pillar-item{
+      width:clamp(280px,90vw,700px);
+      margin:1.5rem 0;
+      background:var(--box-bg);
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:.75rem;
+      backdrop-filter:blur(40px) saturate(160%);
+      box-shadow:0 0 1.25rem rgba(0,0,0,.25);
+    }
+
+    .pillar-toggle{
+      all:unset;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:1.25rem;
+      letter-spacing:0.05rem;
+      padding:1.25rem 1.5rem;
+      cursor:pointer;
+      color:#000;
+      box-sizing:border-box;
+      font-family:var(--base-font);
+    }
+
+    .arrow{
+      border:solid #fff;
+      border-width:0 2px 2px 0;
+      display:inline-block;
+      padding:4px;
+      transform:rotate(45deg);
+      transition:transform .25s;
+    }
+    .pillar-item.open .arrow{transform:rotate(-135deg);}
+
+    .pillar-content{
+      display:none;
+      padding:1.25rem 1.5rem;
+      border-top:1px solid rgba(255,255,255,.25);
+      line-height:1.6;
+      box-sizing:border-box;
+    }
+    .pillar-item.open .pillar-content{display:block;}
+
+    ul{margin:0;padding-left:1.25rem;text-align:left;}
+    /* Add visual "newline" after each bullet */
+    .pillar-content ul li{margin-bottom:.8rem;}
+    .pillar-content ul li:last-child{margin-bottom:0;}
+
+    .note-box{
+      width:clamp(280px,90vw,700px);
+      margin:1.5rem 0;
+      background:var(--box-bg);
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:.75rem;
+      padding:1.25rem 1.5rem;
+      backdrop-filter:blur(10px) saturate(160%);
+      box-shadow:0 0 1.25rem rgba(0,0,0,.25);
+      text-align:left;
+    }
+  </style>
+</head>
+<body>
+  <h1>The Mission of <a href="/">Project-186</a></h1>
+  <h2 class="subheading"><i>"We are not so much predicting the future as we are creating it."</i></h2>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Pillar I: Potential</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>Project-186 knows that every human being holds a vast amount of potential and intrinsic value. We reject systems that limit the pursuit of greater potential.</li>
+        <li>Project-186 believes that individuals have a duty to become better versions of themselves, and should be held accountable for negligence.</li>
+        <li>Project-186 understands that to pursue one's potential can only be a personal decision; an individual cannot be forced to change.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Pillar II: Acceptance</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>Project-186 understands that technology can't be <i>uninvented</i>: rapidly developing technologies like the internet, social media, and AI must be accepted as part of the world.</li>
+        <li>Project-186 doesn't claim that particular tools are inherently good or bad, but rather that humanity must accept the true capabilities and risks of such tools.</li>
+        <li>Project-186 knows that modern institutions often exploit the strength of these nonhuman systems, influencing behavior and restricting humanity's pursuits.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Pillar III: Decentralization</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>There is no single official website, organization, or established creator of the Project.</li>
+        <li>Anybody can claim participation in the Project, and their credibility is only limited by the quality and resonance of their contributions.</li>
+        <li>Project-186 is only represented by the collective ideas and actions made in its name. The Project evolves in time through a shared goal instead of strict law.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Pillar IV: Advertisement</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>Project-186 rejects the concept of advertisement as a monetary transaction. Only quality, truth, and charm should guide an idea's lifecycle.</li>
+        <li>Project-186 will not pay to be advertised; anybody promoting the Project is doing so willingly.</li>
+        <li>Project-186 will not accept payment to make an endorsement; any endorsements made by the Project are done freely.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Pillar V: Optimism</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>Project-186 rejects fear-based ideas regarding an impending end of the world, relating to AI, societal collapse, or any other apocalyptic notions.</li>
+        <li>Project-186 knows that every problem created by humanity can be solved by humanity.</li>
+        <li>Collective human well-being generally increases in time. The Project knows that optimism is necessary to align progress properly such that this trend continues.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pillar-item">
+    <button class="pillar-toggle" aria-expanded="false"><span>Closing Note: Timing and Provenance</span><span class="arrow"></span></button>
+    <div class="pillar-content">
+      <ul>
+        <li>In order to represent a philosophy that advocates for the natural spread and evolution of ideas, <i>186.1</i> refers to the <a href="https://archive.org/details/Project-186.1">complete set of files</a> in this instance of the Project. <b>186.1 will not be edited past September 26, 2025.</b> Further developments of the Project may reference 186.1, but will be their own distinct instances, and are only <i>official</i> so far as they resonate with the general cultural impact and the vision of the Project.</li>
+        <li>The Project knows that the next human era will arise through an inevitable and natural revolution; it will manifest whether or not this particular instance, 186.1, of the Project is created. However, expressing the revolution through physical descriptions like 186.1 is necessary: <b>we are not so much predicting the future as we are creating it.</b></li>
+        <li><b>Somebody has to do it:</b> it's important that individuals are proactive in bringing forth the revolution so that when the singularity arrives, it is properly aligned with human ethics and interests.</li>
+        <li>It's possible that the Project is too early: perhaps the meme of the Project is not quite good enough, or the modern world is not quite strong enough yet to support a decentralization of potential. But it's very unlikely that the Project is too late: the modern structures that shape the world still rely almost exclusively on human interests and efforts. <b>As long as the revolution is possible, then it is inevitable.</b></li>
+        <li><b>Breakthroughs tend to manifest in parallel.</b> The Project is likely being reinvented and rediscovered in various forms right now.</li>
+        <li>Given the chaos of human actions and incentives, global affairs, and institutional influence, it's impossible to predict precisely when the Project will fully come to fruition. But don't worry, the Project will succeed: <b>we must keep faith.</b></li>
+        <b>Love, Project-186 :)</b>
+      </ul>
+    </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/platon-krose/TKS" target="_blank" rel="noopener"><img src="logo.png" alt="Project-186 Logo" class="logo"></a>
+  </footer>
+
+  <script>
+    document.querySelectorAll('.pillar-toggle').forEach(t=>{
+      t.addEventListener('click',()=>{
+        const item=t.parentElement;
+        item.classList.toggle('open');
+        t.setAttribute('aria-expanded',item.classList.contains('open'));
+      });
+    });
+  </script>
+</body>
+</html>

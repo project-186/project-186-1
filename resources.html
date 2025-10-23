@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project-186 · Resources</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{
+      --base-font:'Merriweather', serif;
+      --heading-font:'Oswald', sans-serif;
+      --box-bg:rgba(255,255,255,.15);
+      --brand:#fff;
+      --primary:#13021d;
+    }
+
+    html,body{margin:0;padding:0;height:100%;font-family:var(--base-font);color:#fff}
+    body{
+      background:url('background-resources.jpg') center/cover no-repeat fixed,#212121;
+      display:flex;flex-direction:column;align-items:center;min-height:100vh;
+      padding:3rem 1rem;
+      text-align:center;
+    }
+
+    .outline{
+      color:#fff;
+      -webkit-text-stroke:1px #000;
+      text-shadow:-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000,1px 1px 0 #000;
+    }
+
+    h1{
+      font-family:var(--heading-font);
+      font-size:3.6rem;
+      margin:0 0 2rem;
+      letter-spacing:0.15rem;
+    }
+    h1 a{color:inherit;text-decoration:none}
+    h2.subheading{
+      font-family:var(--heading-font);
+      font-size:1.6rem;
+      margin:0 0 2rem;
+      color:var(--accent);
+    }
+
+    .box{
+      width:clamp(280px,90vw,600px);
+      background:var(--box-bg);
+      border:1px solid rgba(255,255,255,.3);
+      border-radius:.75rem;
+      padding:1.8rem 2rem;
+      margin:1.5rem 0;
+      backdrop-filter:blur(40px) saturate(160%);
+      box-shadow:0 0 1.25rem rgba(0,0,0,.25);
+    }
+    .box h2{
+      font-family:var(--heading-font);
+      font-size:1.55rem;
+      margin:0 0 1rem;
+      text-transform:uppercase;
+    }
+    footer{padding:2rem 0;}
+    footer .logo{width:120px;height:auto;opacity:0.9;transition:opacity .2s;}
+    footer .logo:hover{opacity:1;}
+
+    ul.links{list-style:none;padding:0;margin:0}
+    ul.links li{margin:.6rem 0}
+    ul.links a{color:#fff;text-decoration:underline;transition:opacity .2s}
+    ul.links a:hover,ul.links a:focus{opacity:.8}
+
+    ::-webkit-scrollbar{width:8px}
+    ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.2);border-radius:4px}
+
+    /* ---- CONTACT MODAL (synced with index.html) ---- */
+    .modal{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);visibility:hidden;opacity:0;transition:opacity .3s;z-index:1000;}
+    .modal.open{visibility:visible;opacity:1;}
+    .dialog{background:#fff;color:#000;padding:2rem;border-radius:1rem;max-width:400px;width:90%;position:relative;text-align:left;font-family:var(--base-font);} 
+    .dialog h3{font-family:var(--heading-font);margin-top:0;margin-bottom:1rem;color:var(--primary);} 
+    .dialog .close-modal{position:absolute;top:.75rem;right:.75rem;background:none;border:none;font-size:1.5rem;color:var(--primary);cursor:pointer;line-height:1;}
+    .dialog .modal-info{position:absolute;top:.75rem;left:.75rem;border:1px solid var(--primary);color:var(--primary);border-radius:50%;width:1.5rem;height:1.5rem;display:inline-flex;align-items:center;justify-content:center;background:none;font-family:var(--heading-font);} 
+    .dialog label{display:block;margin-bottom:.5rem;}
+    .dialog input{width:100%;padding:.75rem;border:1px solid #ccc;border-radius:.5rem;margin-bottom:1rem;font-size:1rem;}
+    .dialog button[type="submit"]{all:unset;display:inline-block;background:var(--primary);color:#fff;padding:.75rem 1.5rem;border-radius:30px;font-family:var(--heading-font);text-transform:uppercase;letter-spacing:.1rem;cursor:pointer;} 
+    .modal-extra{margin-top:1rem;background:#f5f5f5;border:1px solid #e2e2e2;border-radius:.5rem;padding:1rem;color:#333;line-height:1.5;}
+
+    .icon-btn{background:none;border:none;color:var(--primary);padding:0;margin-left:.25rem;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;cursor:pointer;}
+    .icon-btn svg{width:1rem;height:1rem;display:block;}
+
+    .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
+    :focus-visible{outline:2px solid #bfe3ff;outline-offset:3px;border-radius:6px;}
+
+    @media (prefers-reduced-motion: reduce){
+      *{transition:none!important;animation:none!important;}
+      .modal{transition:none;}
+    }
+  </style>
+</head>
+<body>
+
+  <h1 class="outline"><a href="/">Project-186</a> Resources</h1>
+  <h2 class="subheading"><i>"This is the singularity: this is the Project."</i></h2>
+
+  <section class="box" id="primary">
+    <h2 class="outline">Primary Sources</h2>
+    <ul class="links">
+      <li><a href="/">Homepage</a></li>
+      <li><a href="/pillars.html">Mission Statement [Pillars]</a></li>
+      <li><a href="/theproject.html">The Project</a></li>
+      <li><a href="/spreadtheword.html">Spread the Word [Signatures]</a></li>
+      <li><a href="/support.html">Support Project-186</a></li>
+      <li><a href="#" id="joinBtn" role="button">Join Project-186</a></li>
+      <li><a href="#" id="contactBtn" role="button">Contact Project-186</a></li>
+    </ul>
+  </section>
+
+  <section class="box" id="box2">
+    <h2 class="outline">Project Statements</h2>
+    <ul class="links">
+      <li><a href="/imstruggling.html">I'm Struggling in the Modern World</a></li>
+      <li><a href="/theprojectisfor.html">Who is the Project for?</a></li>
+      <li><a href="/thefuture.html">What Does the Future Look Like?</a></li>
+      <li><a href="/makesnosense.html">This Whole Thing … It Doesn't Make Sense</a></li>
+      <li><a href="/thememe.html">The Meme to Kill All Memes</a></li>
+      <li><a href="/endgoal.html">What is the End Goal of the Project?</a></li>
+      <li><a href="/whatdoesitmean.html">What Does it Mean to be Part of the Project?</a></li>
+    </ul>
+  </section>
+
+  <section class="box" id="box3">
+    <h2 class="outline">External Sources</h2>
+    <ul class="links">
+      <li><a href="https://archive.org/details/Project-186.1">Complete Set of 186.1 Files</a></li>
+      <li><a href="https://project-186.neocities.org">Active Project-186 Site</a></li>
+      <li><a href="https://rentry.co/puzzle1-p-186">Puzzle #1</a></li>
+      <li><a href="https://medium.com/@ksar1">Medium Writings</a></li>
+      <li><a href="https://github.com/verse-668">Active GitHub</a></li>
+      <li><a href="https://github.com/platon-krose/TKS">platon-krose</a></li>
+    </ul>
+  </section>
+
+  <!-- Join Modal -->
+  <div class="modal" id="joinModal" role="dialog" aria-modal="true" aria-labelledby="joinTitle" aria-describedby="joinInfo">
+    <div class="dialog">
+      <button class="modal-info" type="button" aria-controls="joinInfo" aria-expanded="false">i</button>
+      <button class="close-modal" aria-label="Close join form" type="button">×</button>
+      <h3 id="joinTitle">Join Project-186</h3>
+      <form id="joinForm" action="https://formspree.io/f/mnnpoewe" method="POST">
+        <label>Email <input type="email" name="email" required placeholder="you@example.com"></label>
+        <button type="submit">Join</button>
+      </form>
+      <div class="modal-extra" id="joinInfo" hidden>Enter your email to express interest and we'll contact you. Submitting your email isn't necessary to be part of Project-186, but it's an easy action to take if you are curious about changing the world through the Project.</div>
+    </div>
+  </div>
+
+  <!-- Contact Modal -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactTitle" aria-describedby="contactInfo">
+    <div class="dialog">
+      <button class="modal-info" type="button" aria-controls="contactInfo" aria-expanded="false">i</button>
+      <button class="close-modal" aria-label="Close contact" type="button">×</button>
+      <h3 id="contactTitle">Contact Project-186</h3>
+      <div>Email: <b id="emailValue">project-186@proton.me</b>
+        <button id="copyEmailBtn" class="icon-btn" aria-label="Copy email" title="Copy email" data-email="project-186@proton.me">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="6" y="7" width="12" height="14" rx="2"></rect>
+            <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"></path>
+          </svg>
+        </button>
+        <span id="copyAnnounce" class="visually-hidden" role="status" aria-live="polite"></span>
+      </div>
+      <div class="modal-extra" id="contactInfo" hidden>Email us thoughts, questions, or opinions. Note: Project-186 is definitionally decentralized, so this inbox will reach a participant, not an official office.</div>
+    </div>
+  </div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/platon-krose/TKS" target="_blank" rel="noopener"><img src="logo.png" alt="Project-186 Logo" class="logo"></a>
+  </footer> 
+
+  <script>
+    // --- Modal framework (supports Join + Contact) ---
+    let lastTrigger=null, activeTrap=null;
+
+    function getFocusable(container){
+      return Array.from(container.querySelectorAll('a[href],button,textarea,input,select,[tabindex]:not([tabindex="-1"])'))
+        .filter(el=>!el.hasAttribute('disabled') && !el.getAttribute('aria-hidden'));
+    }
+    function trapFocus(modal){
+      const focusables=getFocusable(modal);
+      if(focusables.length){ focusables[0].focus(); }
+      function onKey(e){
+        if(e.key!=='Tab') return; const els=getFocusable(modal); if(!els.length) return;
+        const first=els[0], last=els[els.length-1];
+        if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+      }
+      modal.addEventListener('keydown', onKey);
+      return ()=>modal.removeEventListener('keydown', onKey);
+    }
+    function setInert(state){ document.body.style.overflow = state ? 'hidden' : ''; }
+    function openModal(modal, trigger){ lastTrigger=trigger||null; modal.classList.add('open'); activeTrap=trapFocus(modal); setInert(true); }
+    function closeModal(modal){ modal.classList.remove('open'); if(activeTrap){activeTrap(); activeTrap=null;} setInert(false); if(lastTrigger){ lastTrigger.focus(); lastTrigger=null; } }
+
+    const contactBtn=document.getElementById('contactBtn');
+    const contactModal=document.getElementById('contactModal');
+    const joinBtn=document.getElementById('joinBtn');
+    const joinModal=document.getElementById('joinModal');
+
+    if(contactBtn) contactBtn.addEventListener('click',e=>{ e.preventDefault(); openModal(contactModal, contactBtn); });
+    if(joinBtn) joinBtn.addEventListener('click',e=>{ e.preventDefault(); openModal(joinModal, joinBtn); const inp=joinModal.querySelector('input'); if(inp) inp.focus(); });
+
+    document.querySelectorAll('.modal .close-modal').forEach(b=>b.addEventListener('click',e=>closeModal(e.target.closest('.modal'))));
+
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape') [joinModal,contactModal].forEach(m=>{ if(m && m.classList.contains('open')) closeModal(m); });
+    });
+
+    ;[joinModal, contactModal].forEach(m=>{ if(!m) return; m.addEventListener('click',e=>{ if(e.target===m) closeModal(m); }); });
+
+    // Info toggles for both modals
+    document.querySelectorAll('.modal .modal-info').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const id=btn.getAttribute('aria-controls');
+        const panel=document.getElementById(id);
+        const hidden=panel.hasAttribute('hidden');
+        if(hidden){ panel.removeAttribute('hidden'); btn.setAttribute('aria-expanded','true'); }
+        else{ panel.setAttribute('hidden',''); btn.setAttribute('aria-expanded','false'); }
+      });
+    });
+
+    // Copy email with ARIA feedback (contact modal)
+    const copyBtn=document.getElementById('copyEmailBtn');
+    const copyAnnounce=document.getElementById('copyAnnounce');
+    if(copyBtn){
+      copyBtn.addEventListener('click',async()=>{
+        const email=copyBtn.dataset.email||'project-186@proton.me';
+        const orig=copyBtn.innerHTML;
+        try{ await navigator.clipboard.writeText(email); }
+        catch{
+          const input=document.createElement('input'); input.value=email; document.body.appendChild(input); input.select(); document.execCommand('copy'); document.body.removeChild(input);
+        }
+        copyBtn.innerHTML='✓';
+        copyBtn.setAttribute('aria-label','Copied!');
+        copyBtn.title='Copied!';
+        if(copyAnnounce) copyAnnounce.textContent='Email copied to clipboard.';
+        setTimeout(()=>{ copyBtn.innerHTML=orig; copyBtn.setAttribute('aria-label','Copy email'); copyBtn.title='Copy email'; if(copyAnnounce) copyAnnounce.textContent=''; },1200);
+      });
+    }
+
+    // Close join modal after form submit
+    const joinForm=document.getElementById('joinForm');
+    if(joinForm){
+      joinForm.addEventListener('submit',()=>{ setTimeout(()=>closeModal(joinModal),300); });
+    }
+  </script>
+  
+</body>
+</html>

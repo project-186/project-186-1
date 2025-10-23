@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Support Project-186</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#3c103c;
+      --bg:url('background-support.jpg');
+      --base-font:'Merriweather', serif;
+      --heading-font:'Oswald', sans-serif;
+    }
+
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-start;
+      background:var(--bg) center/cover no-repeat,
+                 linear-gradient(45deg,#D4ABAB,#CCD5E3);
+      font-family:var(--base-font);
+      color:#222;
+      padding:2rem 1rem;
+      gap:2rem;
+    }
+
+    .card{
+      width:100%;
+      max-width:42rem;
+      padding:2.5rem 2rem;
+      border-radius:1rem;
+      backdrop-filter:blur(6px) saturate(160%);
+      background:rgba(255,255,255,.82);
+      box-shadow:0 0 1.25rem rgba(0,0,0,.25);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    .hero-card h1{
+      font-family:var(--heading-font);
+      font-size:3.2rem;
+      margin:0;
+      color:var(--accent);
+    }
+    .hero-card h1 a{color:inherit;text-decoration:none;}
+    .hero-card .intro{
+      font-size:1rem;
+      color:var(--accent);
+      margin-top:1rem;
+      max-width:32rem;
+    }
+
+    .card h2{
+      margin:0 0 1rem;
+      font-family:var(--heading-font);
+      font-size:1.6rem;
+      color:var(--accent);
+    }
+    .card img{
+      width:140px;
+      height:140px;
+      border-radius:.5rem;
+      box-shadow:0 0 .8rem rgba(0,0,0,.15);
+    }
+    .address{
+      margin-top:1rem;
+      font-size:1rem;
+      word-break:break-all;
+    }
+
+    footer{padding:2rem 0;}
+    footer .logo{width:120px;height:auto;opacity:0.9;transition:opacity .2s;}
+    footer .logo:hover{opacity:1;}
+  </style>
+</head>
+<body>
+  <div class="card hero-card">
+    <h1>Support <a href="/">Project-186</a></h1>
+    <p class="intro">We accept crypto donations to support Project efforts. Completely optional but greatly appreciated.</p>
+  </div>
+
+  <div class="card">
+    <h2>Bitcoin</h2>
+    <img src="btcQR.png" alt="Bitcoin QR code">
+    <div class="address">bc1q8l08nwryxq97cxuyfjumypz7xnr3k5kuhm7h8l</div>
+  </div>
+
+  <div class="card">
+    <h2>Ethereum</h2>
+    <img src="ethQR.png" alt="Ethereum QR code">
+    <div class="address">0x8b276944b00aF34A885e90bcCe1f433509887A00</div>
+  </div>
+
+  <div class="card">
+    <h2>Solana</h2>
+    <img src="solQR.png" alt="Solana QR code">
+    <div class="address">91WygvLQ3cwXn2ssSjmqux7JehLuevpRAEqoGcUzNwQK</div>
+  </div>
+
+  <footer>
+    <a href="https://github.com/platon-krose/TKS" target="_blank" rel="noopener"><img src="logo.png" alt="Project-186 Logo" class="logo"></a>
+  </footer> 
+
+</body>
+</html>
